@@ -1,5 +1,4 @@
 
-import HomeClient from "./HomeClient";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
