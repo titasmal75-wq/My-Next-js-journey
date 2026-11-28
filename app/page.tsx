@@ -9,6 +9,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
     return (
-        <HomeClient />
+        // <HomeClient />
+
+        <h1>hello</h1>
     );
 }

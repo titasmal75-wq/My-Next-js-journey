@@ -1,10 +1,12 @@
+'use client';
+
 import Link from "next/link"
 import "./login.css";
 import { usePathname } from "next/navigation";
 
-const path = usePathname();
-
 export default function Layout({ children }){
+    const path = usePathname();
+
     return(
         <div className="login-layout">
 

@@ -1,24 +1,27 @@
 async function userList() {
-    let data = await fetch("https://dummyjson.com/users");
-    data = data.json();
+    const response = await fetch("https://dummyjson.com/users");
 
-    return data;
+    if (!response.ok) {
+        throw new Error("Failed to fetch users");
+    }
+
+    const data = await response.json();
+    return data.users;
 }
 
 
-export default function Page(){
+export default async function Page(){
+    const users = await userList();
 
-    let users = await userList();
-    console.log(users);
     return(
         <div>
             <h1>User Name List</h1>
             {
-                users.map((item) =>{
-
-
-                    <div><h1>User Name : {item.firstName}</h1></div>
-                })
+                users.map((item) => (
+                    <div key={item.id}>
+                        <h1>User Name : {item.firstName}</h1>
+                    </div>
+                ))
             }
         </div>
     )
