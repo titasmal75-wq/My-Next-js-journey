@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
+import { data } from "../../util/db";
 
 export function GET() {
-    return NextResponse.json(
-        { name: "Titas", age: "21" },
-        { status: 201 }
-    );
+    return NextResponse.json({ result: data, status: true });
 }
+   
+
